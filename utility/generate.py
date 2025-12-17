@@ -86,47 +86,49 @@ def generate_readme(root, plugin_name, class_name, description, author, mail, gr
         (root / "README.md").read_text(encoding="utf-8"), encoding="utf-8"
     )
     (root / "README.md").unlink()
+
     print("Generating README.md")
 
     groups_str = ", ".join(groups)
 
-    content = f"""# {class_name}
+    content = f"""# This forked repository is for the target plugin: {class_name}
 
-    {description}
-    
-    ## Plugin information
-    
-    - **Plugin name**: `{plugin_name}`
-    - **Type**: Target
-    - **Groups**: {groups_str}
-    - **Author**: {author}
-    - **Contact**: {mail}
-    
-    ## Build
-    
-    This plugin is built automatically as part of **nptoolv4**.
-    
-    If building standalone in your project as duplicate :
+{description}
 
-    Create or modify duplicate.cmake by adding:
+## Plugin information
 
-    ```bash
-    add_subdirectory(my-target-name)
-    include_directories(${{duplicate_include_dir}})
-    ```
+- **Plugin name**: `{plugin_name}`
+- **Type**: Target
+- **Author**: {author}
+- **Contact**: {mail}
 
-    Create or modify local_plugin.list by adding:
+## Build
 
-    ```bash
-    my-target-name my-target-name libNPMyTargetName.dylib
-    ```
-    Then at the root of your project, do:
+This plugin is built to work with **nptoolv4**.
 
-    ```bash
-    mkdir build install
-    cmake -B build -DCMAKE_INSTALL_PREFIX=install .
-    make install
-    """
+If built standalone in your project as duplicate :
+
+Create or modify duplicate.cmake by adding:
+
+```bash
+add_subdirectory(my-target-name)
+include_directories(${{duplicate_include_dir}})
+```
+
+Create or modify local_plugin.list by adding:
+
+```bash
+my-target-name my-target-name libNPMyTargetName.dylib
+```
+Then at the root of your project, do:
+
+```bash
+mkdir build install
+cmake -B build -DCMAKE_INSTALL_PREFIX=install .
+make install
+"""
+
+    readme_path.write_text(content, encoding="utf-8")
 
 # ---------- main ----------
 
