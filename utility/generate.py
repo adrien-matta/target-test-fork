@@ -112,7 +112,7 @@ def generate_readme(root, plugin_name, class_name, description, author, mail, gr
 
     ```bash
     add_subdirectory(my-target-name)
-    include_directories(${duplicate_include_dir})
+    include_directories(${{duplicate_include_dir}})
     ```
 
     Create or modify local_plugin.list by adding:
