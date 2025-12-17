@@ -1,0 +1,13 @@
+Package:
+ name: target-template
+ type: target
+ groups: TARGET_TEMPLATE_GROUPS 
+ url: TARGET_TEMPLATE_URL
+ version: 0.1
+ author: TARGET_TEMPLATE_AUTHOR
+ mail: TARGET_TEMPLATE_MAIL
+ description: TARGET_TEMPLATE_DESCRIPTION
+ dependencies: root, geant4 
+Plugin: 
+ token: target-template
+ library: NPTargetTemplate
