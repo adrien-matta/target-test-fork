@@ -6,7 +6,6 @@ from pathlib import Path
 
 
 # ---------- helpers ----------
-
 def plugin_to_class_name(name):
     """my-target-name -> MyTargetName"""
     return "".join(part.capitalize() for part in name.split("-"))
@@ -80,6 +79,55 @@ def replace_in_file(file_path, replacements):
 
     file_path.write_text(content, encoding="utf-8")
 
+def generate_readme(root, plugin_name, class_name, description, author, mail, groups):
+    readme_path = root / "README.md"
+    print("Moving template README.md to utility/TEMPLATE_README.md")
+    (root / "utility" / "TEMPLATE_README.md").write_text(
+        (root / "README.md").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    (root / "README.md").unlink()
+    print("Generating README.md")
+
+    groups_str = ", ".join(groups)
+
+    content = f"""# {class_name}
+
+    {description}
+    
+    ## Plugin information
+    
+    - **Plugin name**: `{plugin_name}`
+    - **Type**: Target
+    - **Groups**: {groups_str}
+    - **Author**: {author}
+    - **Contact**: {mail}
+    
+    ## Build
+    
+    This plugin is built automatically as part of **nptoolv4**.
+    
+    If building standalone in your project as duplicate :
+
+    Create or modify duplicate.cmake by adding:
+
+    ```bash
+    add_subdirectory(my-target-name)
+    include_directories(${duplicate_include_dir})
+    ```
+
+    Create or modify local_plugin.list by adding:
+
+    ```bash
+    my-target-name my-target-name libNPMyTargetName.dylib
+    ```
+    Then at the root of your project, do:
+
+    ```bash
+    mkdir build install
+    cmake -B build -DCMAKE_INSTALL_PREFIX=install .
+    make install
+    """
+
 # ---------- main ----------
 
 def main():
@@ -125,6 +173,8 @@ def main():
         "TARGET_TEMPLATE_DESCRIPTION": description,
         "TARGET_TEMPLATE_GROUPS": groups,
     }
+
+    generate_readme(root, plugin_name, class_name, description, author, mail, groups)
 
     # Replace file contents
     for path in root.rglob("*"):
